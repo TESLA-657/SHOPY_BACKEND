@@ -63,7 +63,7 @@ Le code Apps Script se trouve dans `apps-script/Code.gs`. Il ne doit pas etre de
 4. Ajouter les proprietes du script :
    - `SHOPY_SPREADSHEET_ID` : identifiant du classeur prive ;
    - `SHOPY_ADMIN_EMAIL` : adresse de notification.
-   - `SHOPY_ALLOWED_PARENT_ORIGIN` : origine exacte du site : `https://tesla-657.github.io/SHOPY_BACKEND`.
+   - `SHOPY_ALLOWED_PARENT_ORIGIN` : origine exacte du site : `https://tesla-657.github.io`.
 5. Executer une fois `setupSHOPY()` dans Apps Script.
 6. Autoriser les operations sur Sheets et MailApp.
 7. Deployer comme application Web, executee par le proprietaire, avec acces aux visiteurs autorises.

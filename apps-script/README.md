@@ -10,7 +10,7 @@ Ce dossier contient le code Google Apps Script separe du frontend GitHub Pages.
 4. Ajouter :
    - `SHOPY_SPREADSHEET_ID`
    - `SHOPY_ADMIN_EMAIL`
-   - `SHOPY_ALLOWED_PARENT_ORIGIN` : `https://tesla-657.github.io/SHOPY_BACKEND`
+   - `SHOPY_ALLOWED_PARENT_ORIGIN` : `https://tesla-657.github.io`
 5. Exécuter `setupSHOPY()` et autoriser l'accès.
 6. Déployer comme **Application Web** :
    - exécuter en tant que propriétaire ;
