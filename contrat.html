@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conditions contractuelles | SHOPY</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg no-print"><div class="container"><a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><span class="brand-mark">S</span><strong>SHOPY</strong></a><a class="nav-link" href="devis.html">Revenir au devis</a></div></nav>
+  <main class="section-space">
+    <div class="container">
+      <div class="demo-banner no-print" data-demo-label>Demonstration statique</div>
+      <div class="contract-card">
+        <article class="contract-text">
+          <p class="text-muted">Version du document : <strong>SHOPY-CONDITIONS-2026-12</strong></p>
+          <h1 class="h3 section-heading">Conditions generales provisoires de prestation</h1>
+          <div class="alert alert-warning">Document de demonstration. Il ne remplace pas un contrat valide juridiquement et devra etre adapte au droit applicable en Guinee puis verifie par une personne competente avant utilisation commerciale.</div>
+
+          <h2 class="h5 mt-4">1. Objet</h2><p>SHOPY peut realiser un site web adapte aux besoins presentes par le client apres validation du perimetre et du devis final.</p>
+          <h2 class="h5">2. Perimetre</h2><p>Les fonctionnalites incluses correspondent a l'offre choisie. Toute fonctionnalite nouvelle fait l'objet d'une estimation supplementaire.</p>
+          <h2 class="h5">3. Obligations de SHOPY</h2><p>SHOPY s'engage a communiquer clairement sur les livrables, les corrections incluses et les dependances du projet.</p>
+          <h2 class="h5">4. Obligations du client</h2><p>Le client fournit des informations exactes, les contenus autorises et les elements necessaires dans les delais convenus.</p>
+          <h2 class="h5">5. Contenus et droits</h2><p>Le client garantit detenir les droits ou autorisations necessaires sur les textes, photos, logos et documents qu'il fournit.</p>
+          <h2 class="h5">6. Prix et paiement</h2><p>Le devis affiché reste indicatif jusqu'a validation humaine. Le paiement propose est de 50 % d'acompte puis 50 % du solde avant livraison definitive. Les depenses externes sont facturees separement.</p>
+          <h2 class="h5">7. Delais</h2><p>Le delai est indicatif et depend notamment de la reception complete des contenus, des validations du client et des validations du perimetre.</p>
+          <h2 class="h5">8. Corrections</h2><p>Les corrections incluses sont celles convenues dans le devis final. Toute demande hors perimetre peut etre facturee ou planifiee separément.</p>
+          <h2 class="h5">9. Domaine, hebergement et livrables</h2><p>Un nom de domaine ou un service tiers n'est pas automatiquement gratuit. Le proprietaire des comptes, l'acces aux comptes et la remise des livrables seront documentes dans le devis final.</p>
+          <h2 class="h5">10. Maintenance</h2><p>Toute maintenance est distincte sauf indication explicite dans le devis final.</p>
+          <h2 class="h5">11. Resiliation et differends</h2><p>La resiliation, les effets des arrets en cours, les obligations deja acquises et le mode de resolution des differends devront etre formalises dans une version juridique approuvee.</p>
+          <h2 class="h5">12. Confidentialite</h2><p>SHOPY utilise les informations necessaires pour traiter la demande. Les demandes reelles seront conservees dans un espace prive conforme aux regles applicables.</p>
+        </article>
+
+        <form class="contract-actions" id="contractForm" novalidate>
+          <div class="acceptance-box mb-3">
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="readConditions" name="readConditions">
+              <label class="form-check-label" for="readConditions">Je confirme avoir lu et compris les conditions presentees.</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="submitRequest" name="submitRequest">
+              <label class="form-check-label" for="submitRequest">Je souhaite soumettre ma demande a SHOPY selon les conditions affichees.</label>
+            </div>
+          </div>
+          <div class="field-group"><label class="form-label" for="acceptingName">Nom complet du client *</label><input class="form-control" id="acceptingName" name="acceptingName" required><div class="invalid-feedback">Veuillez saisir votre nom complet.</div></div>
+          <p class="text-muted small">Une case cochee ne constitue pas une signature electronique qualifiée ni une garantie automatique d'opposabilité juridique.</p>
+          <div class="d-flex flex-wrap justify-content-between gap-2 no-print">
+            <button class="btn btn-outline-primary" type="button" id="downloadContract">Telecharger / imprimer les conditions</button>
+            <button class="btn btn-primary" type="submit">Enregistrer mon acceptation de demonstration</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/validation.js"></script>
+  <script src="assets/js/submission.js"></script>
+  <script src="assets/js/contrat.js"></script>
+</body>
+</html>
