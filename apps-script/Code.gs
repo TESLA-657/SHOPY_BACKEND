@@ -398,7 +398,7 @@ function sanitizeNotificationError(error) {
 
 function submissionResponse(result, requestId) {
   var allowedParentOrigin = PropertiesService.getScriptProperties()
-    .getProperty("SHOPY_ALLOWED_PARENT_ORIGIN") || "https://tesla-657.github.io";
+    .getProperty("SHOPY_ALLOWED_PARENT_ORIGIN") || "https://tesla-657.github.io/SHOPY_BACKEND";
   var postScript = "";
   if (allowedParentOrigin) {
     postScript =

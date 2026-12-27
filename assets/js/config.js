@@ -2,7 +2,7 @@ window.SHOPY_CONFIG = {
   contractVersion: "SHOPY-CONDITIONS-2026-12",
   backend: {
     url: "https://script.google.com/macros/s/AKfycbyZYmkvzOkr2cwF1G96nHlr7oh97SSD9t9TqgaWfDXGP6AzoPmnAtfM2aQZV1G4ShE/exec",
-    githubPagesOrigin: "https://tesla-657.github.io",
+    githubPagesOrigin: "https://tesla-657.github.io/SHOPY_BACKEND",
     // Les deux origines exactes peuvent etre utilisees par les redirections Apps Script.
     allowedOrigins: [
       "https://script.google.com",
