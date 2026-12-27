@@ -15,10 +15,15 @@ var SHOPY_CONTRACT_VERSION = "SHOPY-CONDITIONS-2026-12";
 function setupSHOPY() {
   var spreadsheetId = PropertiesService.getScriptProperties().getProperty("SHOPY_SPREADSHEET_ID");
   if (!spreadsheetId) {
+    console.error("SHOPY_SPREADSHEET_ID n'est pas configure.");
     throw new Error("Configurer SHOPY_SPREADSHEET_ID dans les proprietes du script.");
   }
 
   var spreadsheet = SpreadsheetApp.openById(spreadsheetId);
+  console.log("SHOPY_CRM cible : " + spreadsheet.getName());
+  console.log("URL du classeur cible : " + spreadsheet.getUrl());
+  console.log("ID utilise : " + spreadsheetId);
+
   ["Demandes","Historique","Configuration"].forEach(function (name) {
     if (!spreadsheet.getSheetByName(name)) spreadsheet.insertSheet(name);
   });
@@ -36,6 +41,14 @@ function setupSHOPY() {
       ["admin_email","","Adresse de notification"]
     ]);
   }
+
+  console.log("Onglets presents : " +
+    spreadsheet.getSheets().map(function (sheet) { return sheet.getName(); }).join(", "));
+  return {
+    workbookName: spreadsheet.getName(),
+    workbookUrl: spreadsheet.getUrl(),
+    sheets: spreadsheet.getSheets().map(function (sheet) { return sheet.getName(); })
+  };
 }
 
 function doGet() {
