@@ -67,7 +67,7 @@
           return;
         }
         if (!message || message.type !== "shopy_submission_result") return;
-        if (message.requestId !== pendingRequestId) return;
+        if (message.requestId && message.requestId !== pendingRequestId) return;
 
         cleanup(true);
         resolve(message.result);
