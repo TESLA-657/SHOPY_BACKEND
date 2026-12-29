@@ -42,6 +42,8 @@
 
       var draft = Shopy.getDraft();
       draft.acceptingName = name.value.trim();
+      draft.readConditions = read.checked;
+      draft.submitRequest = submit.checked;
       draft.contractVersion = window.SHOPY_CONFIG.contractVersion;
       draft.acceptanceStartedAt = new Date().toISOString();
       draft.requestId = draft.requestId || window.ShopySubmission.createRequestId();

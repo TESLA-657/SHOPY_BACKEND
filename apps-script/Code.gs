@@ -410,8 +410,7 @@ function sanitizeNotificationError(error) {
 }
 
 function submissionResponse(result, requestId) {
-  var allowedParentOrigin = PropertiesService.getScriptProperties()
-    .getProperty("SHOPY_ALLOWED_PARENT_ORIGIN") || "https://tesla-657.github.io";
+  var allowedParentOrigin = getAllowedParentOrigin();
   var postScript = "";
   if (allowedParentOrigin) {
     postScript =
@@ -433,4 +432,11 @@ function submissionResponse(result, requestId) {
   ].join("");
   return HtmlService.createHtmlOutput(html)
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+function getAllowedParentOrigin() {
+  var configured = PropertiesService.getScriptProperties()
+    .getProperty("SHOPY_ALLOWED_PARENT_ORIGIN") || "https://tesla-657.github.io";
+  var match = String(configured).trim().match(/^https?:\/\/[^\/]+/i);
+  return match ? match[0] : "";
 }
