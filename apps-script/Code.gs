@@ -376,21 +376,55 @@ function appendHistory(spreadsheet, dossierId, now) {
 
 function sendNotificationEmail(dossierId, payload, totals) {
   var properties = PropertiesService.getScriptProperties();
-  var adminEmail = properties.getProperty("SHOPY_ADMIN_EMAIL");
+  var adminEmail = String(properties.getProperty("SHOPY_ADMIN_EMAIL") || "").trim();
   if (!adminEmail) throw new Error("Admin email missing");
 
   var subject = "SHOPY - Nouvelle demande " + dossierId;
   var body = [
+    "Nouvelle demande SHOPY",
     "Identifiant : " + dossierId,
-    "Nom : " + payload.fullName,
+    "",
+    "CLIENT",
+    "Nom : " + (payload.fullName || ""),
     "Entreprise : " + (payload.company || ""),
-    "Telephone : " + payload.phone,
-    "Ville : " + payload.city,
+    "Telephone : " + (payload.phone || ""),
+    "Email : " + (payload.email || ""),
+    "Ville : " + (payload.city || ""),
+    "Pays : " + (payload.country || ""),
+    "Type de client : " + (payload.clientType || ""),
+    "",
+    "ACTIVITE",
+    "Secteur : Immobilier",
+    "Description : " + (payload.activityDescription || ""),
+    "Types de biens : " + arrayText(payload.propertyTypes),
+    "Zones : " + (payload.zones || ""),
+    "Nombre approximatif de biens : " + (payload.propertyCount || ""),
+    "Domaine existant : " + (payload.existingDomain || ""),
+    "Adresse du domaine : " + (payload.domainAddress || ""),
+    "Logo : " + (payload.hasLogo || ""),
+    "Photos/descriptions : " + (payload.hasPhotos || ""),
+    "",
+    "PROJET",
+    "Objectifs : " + arrayText(payload.objectives),
+    "Observations : " + (payload.observations || payload.finalObservations || ""),
     "Offre : " + totals.offerName,
-    "Montant estime : " + totals.total + " GNF",
+    "Total estime : " + totals.total + " GNF",
+    "Acompte indicatif : " + totals.deposit + " GNF",
+    "Solde indicatif : " + totals.balance + " GNF",
+    "Options : " + arrayText(payload.options),
+    "",
+    "Acceptation : " + (payload.acceptingName || ""),
+    "Version des conditions : " + (payload.contractVersion || ""),
+    "",
     "Consulter le classeur SHOPY_CRM prive."
   ].join("\n");
-  MailApp.sendEmail({ to: adminEmail, subject: subject, body: body });
+  var emailOptions = {
+    to: adminEmail,
+    subject: subject,
+    body: body
+  };
+  if (String(payload.email || "").trim()) emailOptions.replyTo = String(payload.email).trim();
+  MailApp.sendEmail(emailOptions);
 }
 
 function sanitizeSheetValue(value) {
