@@ -55,7 +55,7 @@
       }
 
       function handleMessage(event) {
-        if (!pendingIframe || event.source !== pendingIframe.contentWindow) return;
+        if (!pendingIframe) return;
 
         var allowedOrigins = window.SHOPY_CONFIG.backend.allowedOrigins || [];
         if (!allowedOrigins.includes(event.origin)) return;
