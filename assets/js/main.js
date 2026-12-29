@@ -57,11 +57,6 @@
     var year = document.querySelector("[data-current-year]");
     if (year) year.textContent = new Date().getFullYear();
 
-    var demoLabel = document.querySelectorAll("[data-demo-label]");
-    demoLabel.forEach(function (element) {
-      element.textContent = "Demonstration statique - aucune donnees reelle n'est envoyee";
-    });
-
     var menuButton = document.querySelector(".navbar-toggler");
     if (menuButton) {
       menuButton.addEventListener("click", function () {

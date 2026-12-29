@@ -10,9 +10,9 @@ Cette phase comprend :
 - le formulaire multi-etapes ;
 - le recapitulatif et le devis estimatif ;
 - les conditions contractuelles provisoires ;
-- une page de confirmation de demonstration.
+- une page de confirmation du dossier.
 
-Les informations restent temporairement dans `sessionStorage` pendant la navigation. Aucun dossier reel, fichier, paiement, email ou notification n'est envoye.
+Les informations restent temporairement dans `sessionStorage` pendant la navigation.
 
 ## Ouvrir le projet
 
@@ -34,7 +34,7 @@ Puis ouvrir `http://localhost:8080`.
 4. Verifier le calcul sur la page devis.
 5. Modifier les informations depuis le devis.
 6. Lire les conditions, cocher les deux acceptations et saisir un nom.
-7. Verifier que la page finale indique clairement une demonstration.
+7. Verifier la confirmation finale apres l'enregistrement du dossier.
 
 ## Configuration
 

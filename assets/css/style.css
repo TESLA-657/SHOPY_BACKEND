@@ -87,14 +87,7 @@ body {
 .offer-card ul { padding-left: 18px; }
 .offer-card li { margin-bottom: 8px; }
 
-.demo-banner {
-  background: #fff8dc;
-  border: 1px solid #ecd98c;
-  color: #674e00;
-  border-radius: 10px;
-  padding: 12px 16px;
-  margin-bottom: 24px;
-}
+
 
 .progress { height: 10px; background: #dde7f3; }
 .progress-bar { background: var(--shopy-yellow); }
@@ -177,7 +170,7 @@ textarea.form-control { min-height: 120px; }
 }
 
 @media print {
-  .navbar, .footer, .no-print, .demo-banner { display: none !important; }
+  .navbar, .footer, .no-print { display: none !important; }
   body { background: #fff; }
   .quote-card, .contract-card { box-shadow: none; border: 0; }
   .contract-text { max-height: none; overflow: visible; }

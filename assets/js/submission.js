@@ -43,9 +43,9 @@
         resolve({
           success: false,
           code: "NETWORK_TIMEOUT",
-          message: "Le resultat n'a pas pu etre confirme. Ne soumettez pas une nouvelle fois sans verification."
+          message: "La confirmation du serveur prend plus de temps que prevu. Verifiez vos demandes avant d'en soumettre une nouvelle."
         });
-      }, 25000);
+      }, 60000);
 
       function cleanup(removeIframe) {
         window.clearTimeout(timeout);
