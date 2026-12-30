@@ -7,6 +7,20 @@
     return "REQ-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
   }
 
+  function isAllowedOrigin(origin) {
+    var configuredOrigins = window.SHOPY_CONFIG.backend.allowedOrigins || [];
+    if (configuredOrigins.includes(origin)) return true;
+
+    try {
+      var url = new URL(origin);
+      return url.protocol === "https:" &&
+        (url.hostname === "script.googleusercontent.com" ||
+         url.hostname.endsWith(".script.googleusercontent.com"));
+    } catch (_) {
+      return false;
+    }
+  }
+
   function submit(payload) {
     var config = window.SHOPY_CONFIG.backend;
     if (!config.url) {
@@ -57,8 +71,7 @@
       function handleMessage(event) {
         if (!pendingIframe) return;
 
-        var allowedOrigins = window.SHOPY_CONFIG.backend.allowedOrigins || [];
-        if (!allowedOrigins.includes(event.origin)) return;
+        if (!isAllowedOrigin(event.origin)) return;
 
         var message;
         try {
