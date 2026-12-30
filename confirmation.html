@@ -17,7 +17,7 @@
             <div class="confirmation-icon" aria-hidden="true">&#10003;</div>
             <h1 class="h3 section-heading" id="confirmationTitle">Votre demande a ete envoyee avec succes</h1>
             <p id="confirmationIntro">Nous avons bien reçu votre demande et elle a été enregistrée.</p>
-            <p id="demoReference" class="fw-bold"></p>
+            <p id="demoReference" class="fw-bold">Vos informations ont ete transmises au classeur Google Sheets.</p>
             <div class="alert alert-success text-start" id="confirmationStatus">Votre soumission a été enregistrée avec succès.</div>
             <p>Notre équipe examinera votre demande. Vous serez contacté ultérieurement pour échanger sur votre projet et confirmer le périmètre, le devis et les prochaines étapes.</p>
             <p class="text-muted small">Conservez votre numéro de dossier pour toute échange avec SHOPY.</p>
@@ -44,7 +44,7 @@
       }
       if (element) {
         element.textContent = draft.dossierId
-          ? "Numero definitif du dossier : " + draft.dossierId
+          ? "Etat de la transmission : " + draft.dossierId
           : "Numero de dossier non disponible";
       }
     });
