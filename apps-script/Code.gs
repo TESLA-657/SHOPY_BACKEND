@@ -450,11 +450,11 @@ function submissionResponse(result, requestId) {
     postScript =
       "try {" +
       "  window.top.postMessage(" +
-      JSON.stringify(JSON.stringify({
+      JSON.stringify({
         type: "shopy_submission_result",
         requestId: requestId,
         result: result
-      })) +
+      }) +
       ", " + JSON.stringify(allowedParentOrigin) + ");" +
       "} catch (e) {}";
   }
