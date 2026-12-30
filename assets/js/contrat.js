@@ -53,15 +53,24 @@
       submitButton.disabled = true;
       submitButton.textContent = "Transmission en cours...";
 
-      window.ShopySubmission.submit(draft);
-      window.setTimeout(function () {
-        draft.demoOnly = false;
-        draft.dossierId = "Envoi transmis";
-        draft.notificationStatus = "Enregistrement en cours";
-        draft.transmissionConfirmed = true;
-        Shopy.saveDraft(draft);
-        window.location.href = "confirmation.html";
-      }, 3000);
+      window.ShopySubmission.submit(draft).then(function (result) {
+        if (result && result.success) {
+          draft.demoOnly = false;
+          draft.dossierId = result.dossierId || "Envoi transmis";
+          draft.notificationStatus = result.notificationStatus || "Enregistrement en cours";
+          draft.transmissionConfirmed = true;
+          Shopy.saveDraft(draft);
+          window.location.href = "confirmation.html";
+        } else {
+          submitButton.disabled = false;
+          submitButton.textContent = "Envoyer ma demande";
+          alert(result && result.message ? result.message : "La transmission a echoue. Veuillez reessayer.");
+        }
+      }).catch(function (error) {
+        submitButton.disabled = false;
+        submitButton.textContent = "Envoyer ma demande";
+        alert("Une erreur est survenue lors de la transmission. Veuillez reessayer.");
+      });
     });
 
     var acceptingName = form.querySelector('[name="acceptingName"]');
