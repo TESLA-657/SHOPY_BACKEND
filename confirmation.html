@@ -41,6 +41,11 @@
         document.querySelector("#confirmationIntro").textContent = "Cette page n'a pas ete atteinte apres une confirmation fiable.";
         document.querySelector("#confirmationStatus").className = "alert alert-warning text-start";
         document.querySelector("#confirmationStatus").textContent = "Aucun dossier n'est confirmé comme enregistré.";
+      } else {
+        document.querySelector("#confirmationTitle").textContent = "Votre demande a été enregistrée avec succès";
+        document.querySelector("#confirmationIntro").textContent = "Nous avons bien reçu votre demande. Conservez votre numéro de dossier pour tout échange avec SHOPY.";
+        document.querySelector("#confirmationStatus").className = "alert alert-success text-start";
+        document.querySelector("#confirmationStatus").textContent = "Dossier enregistre : " + draft.dossierId + " (statut : " + (draft.notificationStatus || "en cours") + ").";
       }
       if (element) {
         element.textContent = draft.dossierId

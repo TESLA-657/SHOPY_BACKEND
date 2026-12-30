@@ -60,6 +60,7 @@
           draft.notificationStatus = result.notificationStatus || "Enregistrement en cours";
           draft.transmissionConfirmed = true;
           Shopy.saveDraft(draft);
+          alert("Votre demande a bien ete transmise. Numero de dossier : " + draft.dossierId + ".\nVous allez etre redirige vers la page de confirmation.");
           window.location.href = "confirmation.html";
         } else {
           submitButton.disabled = false;
