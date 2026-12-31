@@ -32,7 +32,7 @@
     }
 
     var allowedParentOrigin = config.githubPagesOrigin;
-    var isLocalTest = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+    var isLocalTest = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.protocol === "file:";
     if (allowedParentOrigin && !isLocalTest && window.location.origin !== allowedParentOrigin) {
       return Promise.resolve({
         success: false,
