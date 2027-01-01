@@ -24,12 +24,16 @@
     var checkboxGroups = {};
 
     requiredInputs.forEach(function (input) {
-      clearError(input);
-
       if (input.type === "checkbox") {
-        checkboxGroups[input.name] = checkboxGroups[input.name] || [];
-        checkboxGroups[input.name].push(input);
-      } else if (!input.value.trim()) {
+        checkboxGroups[input.name] = Array.from(form.querySelectorAll('[name="' + input.name + '"]')).filter(function (groupInput) {
+          return groupInput.type === "checkbox";
+        });
+        checkboxGroups[input.name].forEach(clearError);
+      } else {
+        clearError(input);
+      }
+
+      if (input.type !== "checkbox" && !input.value.trim()) {
         setError(input, "Ce champ est obligatoire.");
         valid = false;
       }
