@@ -20,16 +20,33 @@
 
   function validateRequired(form) {
     var valid = true;
-    form.querySelectorAll("[required]").forEach(function (input) {
+    var requiredInputs = Array.from(form.querySelectorAll("[required]"));
+    var checkboxGroups = {};
+
+    requiredInputs.forEach(function (input) {
       clearError(input);
-      if (input.type === "checkbox" && !input.checked) {
-        setError(input, "Cette confirmation est obligatoire.");
-        valid = false;
-      } else if (input.type !== "checkbox" && !input.value.trim()) {
+
+      if (input.type === "checkbox") {
+        checkboxGroups[input.name] = checkboxGroups[input.name] || [];
+        checkboxGroups[input.name].push(input);
+      } else if (!input.value.trim()) {
         setError(input, "Ce champ est obligatoire.");
         valid = false;
       }
     });
+
+    Object.keys(checkboxGroups).forEach(function (name) {
+      var group = checkboxGroups[name];
+      var checked = group.some(function (input) {
+        return input.checked;
+      });
+
+      if (!checked) {
+        setError(group[0], "Selectionnez au moins une option.");
+        valid = false;
+      }
+    });
+
     return valid;
   }
 
@@ -40,7 +57,6 @@
     if (!validateRequired(step)) valid = false;
 
     inputs.forEach(function (input) {
-      clearError(input);
       if (!input.value) return;
       if (input.type === "tel" && !isPhone(input.value)) {
         setError(input, "Saisissez un numero WhatsApp ou telephone valide.");
